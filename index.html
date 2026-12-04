@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Convite Lívia 15 Anos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap">
+<style>
+/* Layout: um cartão vertical de celular, centrado, com flores nos cantos e telas que trocam por hash (#presentes, #dresscode) */
+:root {
+  --paper: #fbf7f6;
+  --paper-edge: #f1e7e6;
+  --wine: #7a1f36;
+  --wine-deep: #5a1427;
+  --rose: #c98a95;
+  --ink: #4a2a30;
+  --font-script: 'Great Vibes', 'Snell Roundhand', cursive;
+  --font-label: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --font-body: 'Cormorant Garamond', Georgia, serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--paper-edge);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.4;
+  padding-block: 16px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.card {
+  position: relative;
+  max-width: 420px;
+  min-height: 760px;
+  margin: 0 auto;
+  background:
+    repeating-linear-gradient(90deg, rgba(122,31,54,.025) 0 1px, transparent 1px 3px),
+    var(--paper);
+  border-radius: 6px;
+  box-shadow: 0 10px 40px rgba(90,20,39,.18);
+  overflow: hidden;
+  text-align: center;
+}
+.flower { position: absolute; pointer-events: none; }
+.f-tl { top: -34px; left: -44px; width: 190px; }
+.f-br { bottom: -52px; right: -58px; width: 190px; transform: rotate(180deg); }
+.f-small { bottom: 10px; left: -48px; width: 90px; opacity: .85; transform: rotate(-20deg); }
+.view { position: relative; z-index: 2; padding: 40px 28px 120px; display: flex; flex-direction: column; align-items: center; gap: 14px; min-height: 760px; }
+.view[hidden] { display: none; }
+
+.mono { font-family: var(--font-script); font-size: 64px; line-height: 1; color: var(--wine); margin-top: 6px; position: relative; }
+.mono span:last-child { margin-left: -14px; color: var(--rose); }
+.name { font-family: var(--font-script); font-size: 62px; line-height: .95; color: var(--wine); margin: 0; text-wrap: balance; }
+.age { font-family: var(--font-label); letter-spacing: .32em; font-size: 15px; color: var(--rose); margin: 0; }
+.intro { font-size: 17px; max-width: 290px; margin: 6px 0 0; text-wrap: balance; }
+.date { display: grid; grid-template-columns: auto auto auto; align-items: center; gap: 14px; margin-top: 4px; }
+.month { font-family: var(--font-label); letter-spacing: .25em; font-size: 17px; color: var(--wine); text-transform: uppercase; }
+.dow { font-family: var(--font-label); font-size: 15px; letter-spacing: .15em; border-top: 1px solid var(--rose); border-bottom: 1px solid var(--rose); padding: 4px 8px; color: var(--wine); }
+.day { font-family: var(--font-label); font-size: 64px; line-height: 1; color: var(--wine); }
+.year { font-family: var(--font-label); letter-spacing: .25em; font-size: 16px; color: var(--wine); }
+.place { font-size: 16px; margin: 0; max-width: 280px; }
+.label { font-family: var(--font-label); letter-spacing: .12em; font-size: 12px; color: var(--ink); margin: 6px 0 0; text-transform: uppercase; }
+
+.icons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 340px; }
+.icon-btn { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; min-width: 0; }
+.icon-btn .disc { width: 62px; height: 62px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #9a2d49, var(--wine-deep)); display: grid; place-items: center; box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--rose), 0 6px 14px rgba(90,20,39,.3); transition: transform .15s; }
+.icon-btn:hover .disc, .icon-btn:focus-visible .disc { transform: translateY(-2px) scale(1.04); }
+.icon-btn:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; border-radius: 8px; }
+.icon-btn svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon-btn .cap { font-family: var(--font-label); font-size: 9.5px; letter-spacing: .06em; line-height: 1.25; text-transform: uppercase; color: var(--ink); }
+
+.countdown-title { font-family: var(--font-label); letter-spacing: .2em; font-size: 15px; color: var(--wine); margin: 10px 0 0; }
+.cd { display: flex; gap: 6px; align-items: flex-start; justify-content: center; font-variant-numeric: tabular-nums; }
+.cd .u { display: flex; flex-direction: column; align-items: center; min-width: 54px; }
+.cd .n { font-family: var(--font-label); font-size: 34px; color: var(--wine); line-height: 1.1; }
+.cd .t { font-family: var(--font-label); font-size: 8px; letter-spacing: .15em; color: var(--ink); text-transform: uppercase; }
+.cd .sep { font-family: var(--font-label); font-size: 30px; color: var(--rose); line-height: 1.2; }
+.deadline { font-family: var(--font-label); font-size: 13px; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; color: #fff; background: var(--wine); border-radius: 4px; padding: 10px 16px; margin: 8px 0 0; max-width: 300px; }
+.deadline strong { display: block; font-size: 20px; letter-spacing: .12em; font-weight: 500; }
+.time { font-family: var(--font-label); letter-spacing: .25em; font-size: 16px; color: var(--wine); margin: -4px 0 0; }
+
+h2.title { font-family: var(--font-script); font-weight: 400; font-size: 52px; line-height: 1; color: var(--wine); margin: 8px 0 4px; }
+.sec { width: 100%; text-align: left; }
+.sec h3 { font-family: var(--font-label); font-weight: 500; letter-spacing: .14em; font-size: 15px; color: var(--wine); margin: 8px 0 6px; text-transform: uppercase; }
+.sec ul { margin: 0; padding-left: 20px; }
+.sec li { margin-bottom: 2px; }
+.pix { width: 100%; border: 1px solid var(--rose); border-radius: 4px; padding: 14px; background: rgba(255,255,255,.6); text-align: center; }
+.pix p { margin: 0 0 8px; font-size: 16px; }
+.pix .key { font-family: var(--font-label); font-size: 17px; letter-spacing: .08em; color: var(--wine); user-select: all; margin-bottom: 10px; display: block; }
+.btn { font-family: var(--font-label); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; background: var(--wine); color: #fff; border: 0; border-radius: 4px; padding: 11px 20px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.btn:hover { background: var(--wine-deep); }
+.btn:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+.back { margin-top: auto; }
+.rule { width: 120px; height: 1px; background: linear-gradient(90deg, transparent, var(--rose), transparent); border: 0; margin: 4px 0; }
+.dress-art { width: 140px; height: 140px; border-radius: 50%; border: 1px solid var(--rose); display: grid; place-items: center; }
+.dress-art svg { width: 76px; height: 76px; fill: none; stroke: var(--wine); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.dress-style { font-family: var(--font-label); letter-spacing: .25em; font-size: 20px; color: var(--wine); margin: 6px 0 0; text-transform: uppercase; }
+.dress-note { max-width: 290px; margin: 0; }
+@media (prefers-reduced-motion: reduce) { .icon-btn .disc { transition: none; } }
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="petal" cx="50%" cy="85%" r="90%">
+      <stop offset="0" stop-color="#4a0f20"/>
+      <stop offset=".55" stop-color="#8e2a45"/>
+      <stop offset="1" stop-color="#d9a0aa"/>
+    </radialGradient>
+    <symbol id="lily" viewBox="0 0 200 200">
+      <g fill="#a9b39a" opacity=".75">
+        <ellipse cx="100" cy="100" rx="9" ry="70" transform="rotate(25 100 100) translate(0 -48)"/>
+        <ellipse cx="100" cy="100" rx="8" ry="62" transform="rotate(-40 100 100) translate(0 -44)"/>
+      </g>
+      <g>
+        <ellipse cx="100" cy="100" rx="17" ry="62" fill="url(#petal)" transform="rotate(0 100 100) translate(0 -38)"/>
+        <ellipse cx="100" cy="100" rx="17" ry="62" fill="url(#petal)" transform="rotate(60 100 100) translate(0 -38)"/>
+        <ellipse cx="100" cy="100" rx="17" ry="62" fill="url(#petal)" transform="rotate(120 100 100) translate(0 -38)"/>
+        <ellipse cx="100" cy="100" rx="17" ry="62" fill="url(#petal)" transform="rotate(180 100 100) translate(0 -38)"/>
+        <ellipse cx="100" cy="100" rx="17" ry="62" fill="url(#petal)" transform="rotate(240 100 100) translate(0 -38)"/>
+        <ellipse cx="100" cy="100" rx="17" ry="62" fill="url(#petal)" transform="rotate(300 100 100) translate(0 -38)"/>
+      </g>
+      <g stroke="#3a0a18" stroke-width="1.6" stroke-linecap="round">
+        <line x1="100" y1="100" x2="100" y2="58"/><line x1="100" y1="100" x2="132" y2="74"/><line x1="100" y1="100" x2="68" y2="74"/>
+      </g>
+      <g fill="#e9c27a"><circle cx="100" cy="57" r="3.5"/><circle cx="133" cy="73" r="3.5"/><circle cx="67" cy="73" r="3.5"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="card" id="card">
+  <svg class="flower f-tl" aria-hidden="true"><use href="#lily"/></svg>
+  <svg class="flower f-br" aria-hidden="true"><use href="#lily"/></svg>
+  <svg class="flower f-small" aria-hidden="true"><use href="#lily"/></svg>
+
+  <!-- Tela inicial -->
+  <section class="view" id="v-home">
+    <div class="mono" aria-hidden="true"><span>L</span><span>L</span></div>
+    <h1 class="name">Lívia Lima</h1>
+    <p class="age">15 ANOS</p>
+    <p class="intro">Quero comemorar meus 15 anos com você. Vai ser um dia muito especial na minha vida!</p>
+    <div class="date" aria-label="Sábado, 9 de janeiro de 2027">
+      <span class="dow">SÁB</span>
+      <span class="day">9</span>
+      <span class="month">Janeiro</span>
+    </div>
+    <div class="year">2027</div>
+    <div class="time">ÀS 11H</div>
+    <p class="place">Estrada Dona Nora, s/n<br>Itu – SP</p>
+    <p class="deadline">Confirme sua presença até<strong>20 de dezembro</strong></p>
+    <p class="label">Toque nos ícones abaixo</p>
+    <div class="icons">
+      <a class="icon-btn" id="btn-map" href="#" target="_blank" rel="noopener">
+        <span class="disc"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+        <span class="cap">Localização<br>no Maps</span>
+      </a>
+      <a class="icon-btn" id="btn-rsvp" href="#" target="_blank" rel="noopener">
+        <span class="disc"><svg viewBox="0 0 24 24"><circle cx="9.5" cy="8" r="3.4"/><path d="M3.5 20c0-3.4 2.7-5.6 6-5.6 1.2 0 2.3.3 3.2.8"/><path d="M14.5 17.5l2.3 2.3 4-4.6"/></svg></span>
+        <span class="cap">Confirmar<br>presença</span>
+      </a>
+      <a class="icon-btn" href="#presentes">
+        <span class="disc"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11" rx="1"/><path d="M3 9h18v-2.5H3z"/><path d="M12 6.5V20"/><path d="M12 6.5C10 6.5 7.5 6 7.5 4.3 7.5 3 9.3 2.8 10.5 3.8 11.5 4.6 12 6.5 12 6.5zm0 0c2 0 4.5-.5 4.5-2.2 0-1.3-1.8-1.5-3-.5-1 .8-1.5 2.7-1.5 2.7z"/></svg></span>
+        <span class="cap">Sugestões<br>de presentes</span>
+      </a>
+      <a class="icon-btn" href="#dresscode">
+        <span class="disc"><svg viewBox="0 0 24 24"><path d="M5 4.5l7 4.5 7-4.5"/><path d="M5 4.5c-1 4-1 8 0 12l2 3.5h10l2-3.5c1-4 1-8 0-12"/><path d="M9 20c0-3 6-3 6 0"/></svg></span>
+        <span class="cap">Dress<br>code</span>
+      </a>
+    </div>
+    <p class="countdown-title">FALTAM:</p>
+    <div class="cd" id="cd" role="timer" aria-live="off">
+      <div class="u"><span class="n" id="cd-d">00</span><span class="t">Dias</span></div><span class="sep">:</span>
+      <div class="u"><span class="n" id="cd-h">00</span><span class="t">Horas</span></div><span class="sep">:</span>
+      <div class="u"><span class="n" id="cd-m">00</span><span class="t">Minutos</span></div><span class="sep">:</span>
+      <div class="u"><span class="n" id="cd-s">00</span><span class="t">Segundos</span></div>
+    </div>
+  </section>
+
+  <!-- Presentes -->
+  <section class="view" id="v-presentes" hidden>
+    <div class="mono" aria-hidden="true" style="font-size:44px"><span>L</span><span>L</span></div>
+    <h2 class="title">Sugestões de presentes</h2>
+    <hr class="rule">
+    <div class="sec">
+      <h3>Vestuário</h3>
+      <ul>
+        <li>Roupas: tamanho M</li>
+        <li>Shorts e calças: tamanho 37</li>
+        <li>Calçados: tamanho 37</li>
+      </ul>
+    </div>
+    <div class="pix">
+      <p>Se preferir presentear de outra forma, use o Pix (CPF):</p>
+      <span class="key" id="pixkey">571.796.458-77</span>
+      <button class="btn" id="copy" type="button">Copiar chave Pix</button>
+    </div>
+    <a class="btn back" href="#">◂ Voltar</a>
+  </section>
+
+  <!-- Dress code -->
+  <section class="view" id="v-dresscode" hidden>
+    <div class="mono" aria-hidden="true" style="font-size:44px"><span>L</span><span>L</span></div>
+    <h2 class="title">Dress code</h2>
+    <hr class="rule">
+    <div class="dress-art" aria-hidden="true">
+      <svg viewBox="0 0 48 48"><path d="M2 30c4-4 8-4 11 0s7 4 11 0 7-4 11 0 6 3 9 0"/><path d="M2 39c4-4 8-4 11 0s7 4 11 0 7-4 11 0 6 3 9 0"/><circle cx="36" cy="11" r="5"/><path d="M36 2v2M45 11h-2M27 11h2M43 4l-1.5 1.5M29 4l1.5 1.5"/></svg>
+    </div>
+    <p class="dress-style">Estilo piscina</p>
+    <p class="dress-note">Para as meninas: biquíni preto.</p>
+    <a class="btn back" href="#">◂ Voltar</a>
+  </section>
+</main>
+
+<script>
+(function () {
+  // ===== Edite aqui =====
+  var WHATSAPP = "5511993314892";            // número com DDI e DDD, só dígitos. Ex.: "5511999999999"
+  var ENDERECO = "Estrada Dona Nora, Itu - SP";
+  var DATA_FESTA = "2027-01-09T11:00:00-03:00";
+  var LINK_CONFIRMACAO = "";    // link do formulário (Google Forms). Se vazio, usa o WhatsApp acima
+  var PIX = "57179645877";
+  // ======================
+
+  document.getElementById('btn-map').href =
+    "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ENDERECO);
+
+  var msg = encodeURIComponent("Olá! Confirmo minha presença nos 15 anos da Lívia, dia 9 de janeiro de 2027. Nome: ");
+  document.getElementById('btn-rsvp').href = LINK_CONFIRMACAO ||
+    (WHATSAPP ? "https://wa.me/" + WHATSAPP + "?text=" + msg : "https://wa.me/?text=" + msg);
+
+  var views = { '': 'v-home', 'presentes': 'v-presentes', 'dresscode': 'v-dresscode' };
+  function route() {
+    var h = (location.hash || '').replace('#', '');
+    var id = views[h] || 'v-home';
+    Object.keys(views).forEach(function (k) { document.getElementById(views[k]).hidden = views[k] !== id; });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+
+  function pad(n) { return String(n).padStart(2, '0'); }
+  var target = new Date(DATA_FESTA).getTime();
+  function tick() {
+    var diff = Math.max(0, target - Date.now());
+    var s = Math.floor(diff / 1000);
+    document.getElementById('cd-d').textContent = pad(Math.floor(s / 86400));
+    document.getElementById('cd-h').textContent = pad(Math.floor(s % 86400 / 3600));
+    document.getElementById('cd-m').textContent = pad(Math.floor(s % 3600 / 60));
+    document.getElementById('cd-s').textContent = pad(s % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  var copyBtn = document.getElementById('copy');
+  copyBtn.addEventListener('click', function () {
+    function done() { copyBtn.textContent = 'Chave copiada'; setTimeout(function () { copyBtn.textContent = 'Copiar chave Pix'; }, 2000); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById('pixkey'));
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      copyBtn.textContent = 'Toque e segure para copiar';
+    }
+    try { navigator.clipboard.writeText(PIX).then(done, fallback); } catch (e) { fallback(); }
+  });
+})();
+</script>
+</body>
+</html>
